@@ -6,6 +6,8 @@
 5. A 64-bit bus is clocked at 200 MHz. A target always takes 4 clock cycles to respond to acknowledge a write. What is the write throughput for a transaction size of one word? How could write posting or larger transactions improve performance?
 6. What, in theoretical terms, might be the minimum content for a FPGA configurable logic block?
 7. Why is DRAM so much slower than SRAM in terms of latency and throughput? Why then do we use it?
+8. What is the main difference between a standard cell design and a gate array? Which can be mask programmed
+and which can be field programmed?
 
 **Long questions:**
 
