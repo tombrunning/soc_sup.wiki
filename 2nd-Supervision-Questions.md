@@ -12,10 +12,10 @@
 6. Convert the following behavioural RTL into an unordered list of (pure) RTL non-blocking assignments:
 ```Verilog
 always @(posedge clk) begin
-		foo = bar + 22;
-		if (foo > 17) foo = 17;
-		foo_final = foo;
-		foo = 0;
+    foo = bar + 22;
+    if (foo > 17) foo = 17;
+    foo_final = foo;
+    foo = 0;
 end
 ```
 
@@ -32,28 +32,27 @@ Identify the structural hazards in the following fragment of Verilog. What holdi
 
 ```verilog
 module FIBON(clk, reset);
-	input clk, reset;
-	reg [15:0] daza [32767:0];
-	integer pos;
-	reg [3:0] state;
+    input clk, reset;
+    reg [15:0] daza [32767:0];
+    integer pos;
+    reg [3:0] state;
 
-	always @(posedge clk) begin
-		if (reset) begin
-			state <= 0;
-			pos <= 2;
-		end else
-		case (state)
-			0:begin
-				daza[0] <= 1;
-				daza[1] = daza[0];
-				state <= 1;
-			end
-			1: begin
-				daza[pos] <= daza[pos-1]+daza[pos-2];
-				if (pos == 32767) state <= 2; else pos <= pos + 1;
-				end
-		endcase // case (state)
-	end
+    always @(posedge clk) begin
+        if (reset) begin
+             state <= 0;
+             pos <= 2;
+        end else case (state)
+            0:begin
+            daza[0] <= 1;
+            daza[1] = daza[0];
+            state <= 1;
+        end
+            1: begin
+                daza[pos] <= daza[pos-1]+daza[pos-2];
+                if (pos == 32767) state <= 2; else pos <= pos + 1;
+            end
+        endcase // case (state)
+    end
 endmodule
 ```
 `Question 2`
@@ -63,30 +62,29 @@ cycles to achieve the same functionality as the following component:
 
 ```Verilog
 module TOFOLD(clk, reset, start, pp, qq, gg, yy, ready);
-	input clk, reset, start;
-	input [7:0] pp, qq, gg;
-	output reg [7:0] yy;
-	output reg ready;
-	integer state;
+    input clk, reset, start;
+    input [7:0] pp, qq, gg;
+    output reg [7:0] yy;
+    output reg ready;
+    integer state;
 
-	always @(posedge clk) begin
-		if (reset) begin
-			state <= 0;
-			ready <= 0;
-		end
-		else case (state)
-			0: if (start) state <= 1;
-			1:begin
-				yy <= (pp*gg + qq*(255-gg)) / 256;
-				ready <= 1;
-				state <= 2;		
-			end
-			2: if (!start) begin
-				ready <= 0;
-				state <= 0;
-			end
-		endcase // case (state)
-	end
+    always @(posedge clk) begin
+        if (reset) begin
+            state <= 0;
+            ready <= 0;
+        end else case (state)
+            0: if (start) state <= 1;
+            1:begin
+                yy <= (pp*gg + qq*(255-gg)) / 256;
+                ready <= 1;
+                state <= 2;		
+            end
+            2: if (!start) begin
+                ready <= 0;
+                state <= 0;
+            end
+        endcase // case (state)
+    end
 endmodule
 ```
 
