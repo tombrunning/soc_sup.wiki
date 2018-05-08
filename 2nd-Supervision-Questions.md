@@ -43,7 +43,7 @@ module FIBON(clk, reset);
              pos <= 2;
         end else begin
           case (state)
-              0:begin
+            0:begin
               daza[0] <= 1;
               daza[1] = daza[0];
               state <= 1;
