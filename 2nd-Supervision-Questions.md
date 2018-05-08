@@ -41,18 +41,20 @@ module FIBON(clk, reset);
         if (reset) begin
              state <= 0;
              pos <= 2;
-        end else case (state)
-            0:begin
-            daza[0] <= 1;
-            daza[1] = daza[0];
-            state <= 1;
-        end
+        end else begin
+          case (state)
+              0:begin
+              daza[0] <= 1;
+              daza[1] = daza[0];
+              state <= 1;
+            end
             1: begin
                 daza[pos] <= daza[pos-1]+daza[pos-2];
                 if (pos == 32767) state <= 2; else pos <= pos + 1;
             end
-        endcase // case (state)
-    end
+         endcase // case (state)
+       end //else
+    end // always
 endmodule
 ```
 `Question 2`
