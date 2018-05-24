@@ -18,10 +18,8 @@
 
 2. To what level of detail can a gate-level design be modelled using SystemC, would one ever want to do this and what simulation performance might be achieved?
 
-3. Sketch SystemC code for a shim function that converts a transactional port from blocking to non-blocking, or vice versa. (n.b. One direction is harder than the other).
+4. Sketch a TLM model of a bus bridge and say what arbitration, queuing and address translation policies it implements. Hint: a high-level model will likely lead to the shortest answer. It can be about six lines of code per direction. Syntax details are unimportant and, as always, pseudocode is acceptable.
 
-5. Sketch a TLM model of a bus bridge and say what arbitration, queuing and address translation policies it implements. Hint: a high-level model will likely lead to the shortest answer. It can be about six lines of code per direction. Syntax details are unimportant and, as always, pseudocode is acceptable.
+5. (Optional) Define each type of modelling: cycle-accurate, approximately-timed, loosely-timed, untimed.
 
-6. (Optional) Define each type of modelling: cycle-accurate, approximately-timed, loosely-timed, untimed.
-
-7. (Optional) What is the main advantage of loose timing?
+6. (Optional) What is the main advantage of loose timing?
